@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>هوای شهر من</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div>
+        <h1>هوای شهر من</h1>
+        <p>وضعیت فعلی هوا و پیش‌بینی هفت‌روزه</p>
+      </div>
+      <button class="unit-button" id="unit-button" type="button">نمایش به فارنهایت</button>
+    </header>
+
+    <div class="search-panel">
+      <form id="search-form" role="search" novalidate>
+        <label for="city-input">نام شهر</label>
+        <div class="search-controls">
+          <input id="city-input" name="city" type="search" dir="auto" placeholder="مثلاً تبریز"
+            autocomplete="off" required>
+          <button id="search-button" type="submit">جستجو</button>
+        </div>
+      </form>
+
+      <section id="recent" class="recent" aria-labelledby="recent-heading" hidden>
+        <h2 id="recent-heading">شهرهای اخیر</h2>
+        <ul id="recent-list" class="recent-list"></ul>
+      </section>
+
+      <p id="message" class="message" role="status" aria-atomic="true"></p>
+    </div>
+
+    <section id="results" class="results" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading" tabindex="-1">انتخاب شهر</h2>
+      <ul id="results-list" class="results-list"></ul>
+    </section>
+
+    <div id="empty-state" class="empty-state">
+      <span aria-hidden="true">⛅</span>
+      <p>برای دیدن وضعیت هوا، نام یک شهر را جستجو کنید.</p>
+    </div>
+
+    <!-- Current weather and daily forecast -->
+    <div id="weather" class="weather" hidden>
+      <section id="current-card" class="current-card" aria-labelledby="city-name">
+        <div class="current-summary">
+          <div class="current-location">
+            <p class="current-label">هوای فعلی</p>
+            <h2 id="city-name" tabindex="-1"></h2>
+            <p id="country-name" dir="auto"></p>
+            <p id="current-condition" class="current-condition"></p>
+          </div>
+          <div class="current-reading">
+            <span id="current-icon" class="current-icon" aria-hidden="true"></span>
+            <bdi id="current-temperature" dir="ltr"></bdi>
+          </div>
+        </div>
+        <dl class="current-metrics">
+          <div>
+            <dt>دمای احساسی</dt>
+            <dd><bdi id="feels-like" dir="ltr"></bdi></dd>
+          </div>
+          <div>
+            <dt>رطوبت</dt>
+            <dd><bdi id="humidity"></bdi></dd>
+          </div>
+          <div>
+            <dt>سرعت باد</dt>
+            <dd id="wind"></dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="forecast" aria-labelledby="forecast-heading">
+        <h2 id="forecast-heading">پیش‌بینی هفت‌روزه</h2>
+        <ul id="forecast-list" class="forecast-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <template id="forecast-template">
+    <li class="forecast-day">
+      <h3 class="day-name"></h3>
+      <div class="day-condition">
+        <span class="day-icon" aria-hidden="true"></span>
+        <span class="day-label"></span>
+      </div>
+      <dl class="day-temperatures">
+        <div>
+          <dt>بیشینه</dt>
+          <dd><bdi class="day-high" dir="ltr"></bdi></dd>
+        </div>
+        <div>
+          <dt>کمینه</dt>
+          <dd><bdi class="day-low" dir="ltr"></bdi></dd>
+        </div>
+      </dl>
+      <div class="day-rain">
+        <span>احتمال بارش</span>
+        <bdi class="day-rain-value"></bdi>
+      </div>
+    </li>
+  </template>
+</body>
+</html>
